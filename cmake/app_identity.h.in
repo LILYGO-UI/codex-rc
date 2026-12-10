@@ -1,0 +1,4 @@
+#pragma once
+
+#define CODEX_RC_APP_ID "@LILYGO_UI_APP_ID_C@"
+#define CODEX_RC_APP_NAME "@LILYGO_UI_APP_NAME_C@"

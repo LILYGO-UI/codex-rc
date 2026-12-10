@@ -1,0 +1,55 @@
+schema_version = 1
+
+[project]
+package = "lilygo-ui-codex-rc"
+version = "0.1.0"
+app_id = "cc.lilygo.ui.CodexRc"
+title = "Codex RC"
+summary = "Remote control for Codex desktop projects and tasks"
+description = "Browse desktop projects, steer running tasks and review approvals using a Wi-Fi pairing code."
+license = "MIT"
+source_repo = "https://github.com/LILYGO-UI/template"
+homepage = "https://github.com/LILYGO-UI/template"
+categories = ["Development"]
+
+[[project.authors]]
+name = "lbuque"
+email = "110239031@qq.com"
+
+[project.assets]
+icon = "assets/app-icon.png"
+
+[[project.assets.screenshots]]
+path = "assets/previews/preview1.png"
+caption = "Desktop task approval on Codex RC"
+
+[[project.permissions]]
+id = "network"
+reason = "Discover and connect to a paired development computer over Wi-Fi"
+
+[[project.permissions]]
+id = "filesystem"
+access = "read-write"
+scope = "app-data"
+reason = "Store application settings"
+
+[project.compatibility]
+architectures = ["arm64", "riscv64"]
+min_appkit_version = "0.1.0"
+
+[project.launcher]
+order = 90
+
+[build]
+host_preset = "host-simulator"
+cross_preset = "cm0-cross"
+package_dir = "dist"
+
+[deploy]
+host = "raspberrypi.local"
+user = "pi"
+port = 22
+
+[build.cross_presets]
+"arm64" = "cm0-cross"
+"riscv64" = "k230-debian"
